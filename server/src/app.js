@@ -1,6 +1,9 @@
 const express = require("express");
 const cors = require("cors");
 const morgan = require("morgan");
+const authRouter = require("../routes/auth.route");
+const errorMiddleware = require("../middlewares/error.middleware");
+const cookieParser = require("cookie-parser");
 
 const app = express();
 
@@ -10,5 +13,10 @@ app.use(cors({
     credentials: true
 }));
 app.use(morgan("dev"));
+app.use(cookieParser());
+
+app.use("/api/auth", authRouter);
+
+app.use(errorMiddleware);
 
 module.exports = app;
