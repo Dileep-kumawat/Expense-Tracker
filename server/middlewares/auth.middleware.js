@@ -20,6 +20,10 @@ async function authMiddleware(req, res, next) {
         });
     }
 
+    if (!decoded || !decoded.id) {
+        return res.status(401).json({ success: false, message: "Invalid token payload" });
+    }
+
     req.user = decoded;
 
     next();
